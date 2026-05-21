@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:ui';
 import 'awto_inspect_metadata.dart';
 
@@ -50,7 +51,10 @@ class AwtoInspectRegistry {
     final nearby = <String>[];
     for (final entry in _objects.entries) {
       final bounds = entry.value.bounds;
-      if (bounds.center.distance(position) <= radius) {
+      final dx = bounds.center.dx - position.dx;
+      final dy = bounds.center.dy - position.dy;
+      final distance = sqrt(dx * dx + dy * dy);
+      if (distance <= radius) {
         nearby.add(entry.key);
       }
     }
@@ -68,13 +72,5 @@ class AwtoInspectRegistry {
       'registered_points': _points.length,
       'objects': _objects.keys.toList(),
     };
-  }
-}
-
-extension on Offset {
-  double distance(Offset other) {
-    final dx = this.dx - other.dx;
-    final dy = this.dy - other.dy;
-    return (dx * dx + dy * dy).sqrt();
   }
 }
