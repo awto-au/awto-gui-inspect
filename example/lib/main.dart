@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
       home: AwtoInspectApp(
         enabled: kDebugMode,
         screenName: 'HardwareTestPanel',
-        aiLogSink: AwtoConsoleAiLogSink(),
+        aiLogSink: AwtoAiLogHistory(inner: AwtoConsoleAiLogSink()),
         child: const HardwareTestPanel(),
       ),
       debugShowCheckedModeBanner: false,

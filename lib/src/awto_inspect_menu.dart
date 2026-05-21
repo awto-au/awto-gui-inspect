@@ -3,6 +3,8 @@ import 'awto_inspect_metadata.dart';
 import 'awto_clipboard_export.dart';
 import 'awto_screenshot_export.dart';
 import 'awto_ai_log_sink.dart';
+import 'awto_ai_log_history.dart';
+import 'awto_ai_log_history_panel.dart';
 import 'awto_command_metadata.dart';
 import 'awto_inspect_controller.dart';
 
@@ -200,6 +202,21 @@ class AwtoInspectMenu {
             _showCommentDialog(context, object, aiLogSink);
           },
         ),
+        if (aiLogSink is AwtoAiLogHistory)
+          PopupMenuItem<String>(
+            value: 'view_ai_log_history',
+            child: Text('View AI log history (${aiLogSink.count})'),
+            onTap: () {
+              Future.delayed(const Duration(milliseconds: 100), () {
+                if (context.mounted) {
+                  showDialog(
+                    context: context,
+                    builder: (_) => AwtoAiLogHistoryPanel(history: aiLogSink),
+                  );
+                }
+              });
+            },
+          ),
       ],
       const PopupMenuDivider(),
       if (object.metadata.sourceHint != null)
