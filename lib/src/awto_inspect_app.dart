@@ -61,7 +61,7 @@ class _AwtoInspectAppState extends State<AwtoInspectApp> {
   void _handleSecondaryTap(TapDownDetails details) {
     final hoveredObject = _controller.hoveredObject;
     if (hoveredObject != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+      Future.delayed(const Duration(milliseconds: 100), () {
         if (mounted) {
           AwtoInspectMenu.showObjectMenu(
             context: context,
@@ -82,7 +82,7 @@ class _AwtoInspectAppState extends State<AwtoInspectApp> {
   void _handleLongPress(LongPressStartDetails details) {
     final hoveredObject = _controller.hoveredObject;
     if (hoveredObject != null) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+      Future.delayed(const Duration(milliseconds: 100), () {
         if (mounted) {
           AwtoInspectMenu.showObjectMenu(
             context: context,

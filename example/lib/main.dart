@@ -15,14 +15,12 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'AWTO GUI Inspect Example',
       theme: ThemeData(primarySwatch: Colors.blue),
-      builder: (context, child) {
-        return AwtoInspectApp(
-          enabled: kDebugMode,
-          aiLogSink: AwtoConsoleAiLogSink(),
-          child: child ?? const SizedBox.shrink(),
-        );
-      },
-      home: const HardwareTestPanel(),
+      home: AwtoInspectApp(
+        enabled: kDebugMode,
+        screenName: 'HardwareTestPanel',
+        aiLogSink: AwtoConsoleAiLogSink(),
+        child: const HardwareTestPanel(),
+      ),
       debugShowCheckedModeBanner: false,
     );
   }

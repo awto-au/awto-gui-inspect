@@ -47,11 +47,15 @@
       "Bash(git stash *)",
       "Bash(flutter build *)",
       "Bash(timeout 30 xvfb-run -a -s \"-screen 0 1024x768x24\" flutter run -d linux)",
-      "Bash(pkill -f \"awto_gui_inspect_example\\\\|flutter run\\\\|xvfb-run\")"
+      "Bash(pkill -f \"awto_gui_inspect_example\\\\|flutter run\\\\|xvfb-run\")",
+      "Bash(cd /tmp && rm -f screenshot* && pwd)",
+      "Bash(awk '{print $2}')",
+      "Bash(xargs -I {} cat /proc/{}/fd/2)"
     ],
     "additionalDirectories": [
       "/",
-      "/tmp"
+      "/tmp",
+      "/home/dan/git/awto-gui-inspect-flutter"
     ]
   }
 }

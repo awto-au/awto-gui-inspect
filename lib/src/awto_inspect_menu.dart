@@ -214,11 +214,24 @@ class AwtoInspectMenu {
         ),
     ];
 
-    showMenu(
-      context: context,
-      position: RelativeRect.fromLTRB(position.dx, position.dy, position.dx, position.dy),
-      items: menuItems,
-    );
+    try {
+      showMenu(
+        context: context,
+        position: RelativeRect.fromLTRB(position.dx, position.dy, position.dx, position.dy),
+        items: menuItems,
+      );
+    } catch (e) {
+      debugPrint('showMenu failed: $e, trying with root navigator');
+      // Fallback: try again with root navigator
+      showMenu(
+        context: context,
+        position: RelativeRect.fromLTRB(position.dx, position.dy, position.dx, position.dy),
+        items: menuItems,
+        useRootNavigator: true,
+      ).then((_) {}, onError: (e) {
+        debugPrint('Menu error even with root navigator: $e');
+      });
+    }
   }
 
   static void _showCommentDialog(
