@@ -58,30 +58,38 @@ class _AwtoInspectAppState extends State<AwtoInspectApp> {
   void _handleSecondaryTap(TapDownDetails details) {
     final hoveredObject = _controller.hoveredObject;
     if (hoveredObject != null) {
-      AwtoInspectMenu.showObjectMenu(
-        context: context,
-        object: hoveredObject,
-        position: details.globalPosition,
-        aiLogSink: widget.aiLogSink,
-        onSourceOpen: widget.onSourceOpen,
-        controller: _controller,
-        onCommandReplay: widget.onCommandReplay,
-      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          AwtoInspectMenu.showObjectMenu(
+            context: context,
+            object: hoveredObject,
+            position: details.globalPosition,
+            aiLogSink: widget.aiLogSink,
+            onSourceOpen: widget.onSourceOpen,
+            controller: _controller,
+            onCommandReplay: widget.onCommandReplay,
+          );
+        }
+      });
     }
   }
 
   void _handleLongPress(LongPressStartDetails details) {
     final hoveredObject = _controller.hoveredObject;
     if (hoveredObject != null) {
-      AwtoInspectMenu.showObjectMenu(
-        context: context,
-        object: hoveredObject,
-        position: details.globalPosition,
-        aiLogSink: widget.aiLogSink,
-        onSourceOpen: widget.onSourceOpen,
-        controller: _controller,
-        onCommandReplay: widget.onCommandReplay,
-      );
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          AwtoInspectMenu.showObjectMenu(
+            context: context,
+            object: hoveredObject,
+            position: details.globalPosition,
+            aiLogSink: widget.aiLogSink,
+            onSourceOpen: widget.onSourceOpen,
+            controller: _controller,
+            onCommandReplay: widget.onCommandReplay,
+          );
+        }
+      });
     }
   }
 

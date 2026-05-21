@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'awto_inspect_metadata.dart';
 import 'awto_inspect_controller.dart';
 
 class AwtoStatusLine extends StatelessWidget {
@@ -15,25 +14,30 @@ class AwtoStatusLine extends StatelessWidget {
 
     if (controller.currentPointerPosition != null) {
       final pos = controller.currentPointerPosition!;
-      buffer.write('mouse x=${pos.dx.toInt()} y=${pos.dy.toInt()}');
+      final gridSnap = controller.gridSize;
+      final snappedX = (pos.dx / gridSnap).round() * gridSnap;
+      final snappedY = (pos.dy / gridSnap).round() * gridSnap;
+
+      buffer.write('pos: ${pos.dx.toStringAsFixed(1)}, ${pos.dy.toStringAsFixed(1)} '
+          '| snap: ${snappedX.toInt()}, ${snappedY.toInt()} '
+          '| grid: ${gridSnap.toInt()}');
 
       if (controller.hoveredObject != null) {
         buffer.write(' | over=${controller.hoveredObject!.metadata.id}');
         buffer.write(' | type=${controller.hoveredObject!.metadata.type.name}');
 
         if (controller.hoveredObject!.metadata.command != null) {
-          buffer.write(' | action=${controller.hoveredObject!.metadata.command!.toString()}');
+          buffer.write(' | cmd=${controller.hoveredObject!.metadata.command!.toString()}');
         }
 
-        buffer.write(' | bounds=${controller.hoveredObject!.bounds.left.toInt()},'
-            '${controller.hoveredObject!.bounds.top.toInt()} '
-            '${controller.hoveredObject!.bounds.width.toInt()}x'
-            '${controller.hoveredObject!.bounds.height.toInt()}');
+        final bounds = controller.hoveredObject!.bounds;
+        buffer.write(' | rect: (${bounds.left.toInt()},${bounds.top.toInt()}) '
+            '${bounds.width.toInt()}x${bounds.height.toInt()}');
       } else {
         buffer.write(' | over=none');
       }
     } else {
-      buffer.write('mouse position: unknown');
+      buffer.write('position: unknown');
     }
 
     return buffer.toString();

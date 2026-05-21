@@ -127,6 +127,22 @@ class AwtoInspectMenu {
             controller.clearRecording();
           },
         ),
+        if (onCommandReplay != null)
+          PopupMenuItem<String>(
+            value: 'replay_all',
+            child: const Text('Replay all recorded commands'),
+            onTap: () async {
+              for (final record in controller.recorder.records) {
+                onCommandReplay!(record.command);
+                await Future.delayed(const Duration(milliseconds: 100));
+              }
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Replayed ${controller.recorder.count} commands')),
+                );
+              }
+            },
+          ),
       ],
       if (aiLogSink != null) ...[
         const PopupMenuDivider(),
