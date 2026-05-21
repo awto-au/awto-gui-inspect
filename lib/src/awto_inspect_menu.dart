@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'awto_inspect_metadata.dart';
 import 'awto_clipboard_export.dart';
 import 'awto_ai_log_sink.dart';
+import 'awto_command_metadata.dart';
+import 'awto_inspect_controller.dart';
 
 class AwtoInspectMenu {
   static void showObjectMenu({
@@ -10,12 +12,24 @@ class AwtoInspectMenu {
     required Offset position,
     required AwtoAiLogSink? aiLogSink,
     required Function(String)? onSourceOpen,
+    required AwtoInspectController controller,
+    required Function(AwtoCommandMetadata)? onCommandReplay,
   }) {
     final menuItems = <PopupMenuEntry<String>>[
       PopupMenuItem<String>(
         enabled: false,
         child: Text('Inspect ${object.metadata.id}'),
       ),
+      if (object.metadata.command != null) ...[
+        const PopupMenuDivider(),
+        PopupMenuItem<String>(
+          value: 'toggle_recording',
+          child: Text(controller.recordingEnabled ? 'Stop recording' : 'Start recording'),
+          onTap: () {
+            controller.toggleRecording();
+          },
+        ),
+      ],
       const PopupMenuDivider(),
       PopupMenuItem<String>(
         value: 'copy_id',
@@ -53,7 +67,7 @@ class AwtoInspectMenu {
           }
         },
       ),
-      if (object.metadata.command != null)
+      if (object.metadata.command != null) ...[
         PopupMenuItem<String>(
           value: 'copy_command',
           child: const Text('Copy action command'),
@@ -66,6 +80,54 @@ class AwtoInspectMenu {
             }
           },
         ),
+        if (controller.recordingEnabled)
+          PopupMenuItem<String>(
+            value: 'record_command',
+            child: const Text('Record this command'),
+            onTap: () {
+              controller.recordCommand(object.metadata.id, object.metadata.command!);
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Command recorded')),
+                );
+              }
+            },
+          ),
+      ],
+      if (controller.recorder.count > 0) ...[
+        const PopupMenuDivider(),
+        PopupMenuItem<String>(
+          value: 'export_json',
+          child: const Text('Export recorded as JSON'),
+          onTap: () async {
+            await AwtoClipboardExport.copyCommandText(controller.recorder.toJson());
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Recorded commands exported as JSON')),
+              );
+            }
+          },
+        ),
+        PopupMenuItem<String>(
+          value: 'export_test',
+          child: const Text('Export recorded as test'),
+          onTap: () async {
+            await AwtoClipboardExport.copyCommandText(controller.recorder.toTestBoilerplate());
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Test boilerplate exported')),
+              );
+            }
+          },
+        ),
+        PopupMenuItem<String>(
+          value: 'clear_recording',
+          child: const Text('Clear recording'),
+          onTap: () {
+            controller.clearRecording();
+          },
+        ),
+      ],
       if (aiLogSink != null) ...[
         const PopupMenuDivider(),
         PopupMenuItem<String>(

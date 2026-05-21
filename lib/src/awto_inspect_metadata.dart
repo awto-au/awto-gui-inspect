@@ -14,6 +14,7 @@ enum AwtoInspectType {
   dialog,
   list,
   table,
+  log,
   custom,
 }
 

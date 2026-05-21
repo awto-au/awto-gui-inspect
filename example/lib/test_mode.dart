@@ -448,6 +448,10 @@ class _MissingDataTest extends StatelessWidget {
 
 /// Test 8: Infinite loop simulation
 class _InfiniteLoopTest extends StatelessWidget {
+  final Widget child;
+
+  const _InfiniteLoopTest({required this.child});
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -471,6 +475,7 @@ class _InfiniteLoopTest extends StatelessWidget {
             ),
           ),
         ),
+        Expanded(child: child),
       ],
     );
   }

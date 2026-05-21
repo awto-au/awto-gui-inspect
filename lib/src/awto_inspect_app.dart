@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'awto_inspect_controller.dart';
 import 'awto_ai_log_sink.dart';
+import 'awto_command_metadata.dart';
 import 'awto_grid_overlay.dart';
 import 'awto_hitbox_overlay.dart';
 import 'awto_crosshair_overlay.dart';
@@ -13,6 +14,7 @@ class AwtoInspectApp extends StatefulWidget {
   final Widget child;
   final AwtoAiLogSink? aiLogSink;
   final Function(String)? onSourceOpen;
+  final Function(AwtoCommandMetadata)? onCommandReplay;
 
   const AwtoInspectApp({
     Key? key,
@@ -20,6 +22,7 @@ class AwtoInspectApp extends StatefulWidget {
     required this.child,
     this.aiLogSink,
     this.onSourceOpen,
+    this.onCommandReplay,
   }) : super(key: key);
 
   @override
@@ -61,6 +64,8 @@ class _AwtoInspectAppState extends State<AwtoInspectApp> {
         position: details.globalPosition,
         aiLogSink: widget.aiLogSink,
         onSourceOpen: widget.onSourceOpen,
+        controller: _controller,
+        onCommandReplay: widget.onCommandReplay,
       );
     }
   }
@@ -74,6 +79,8 @@ class _AwtoInspectAppState extends State<AwtoInspectApp> {
         position: details.globalPosition,
         aiLogSink: widget.aiLogSink,
         onSourceOpen: widget.onSourceOpen,
+        controller: _controller,
+        onCommandReplay: widget.onCommandReplay,
       );
     }
   }

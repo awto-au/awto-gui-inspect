@@ -2,6 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'dart:ui';
 import 'awto_inspect_metadata.dart';
 import 'awto_inspect_registry.dart';
+import 'awto_command_metadata.dart';
+import 'awto_command_recorder.dart';
+import 'awto_command_record.dart';
 
 class AwtoInspectController extends ChangeNotifier {
   bool _enabled = kDebugMode;
@@ -18,6 +21,9 @@ class AwtoInspectController extends ChangeNotifier {
   AwtoInspectableObjectState? _hoveredObject;
   AwtoInspectableObjectState? _selectedObject;
 
+  bool _recordingEnabled = false;
+  late final AwtoCommandRecorder _recorder = AwtoCommandRecorder();
+
   bool get enabled => _enabled;
   bool get gridEnabled => _gridEnabled;
   bool get hitboxesEnabled => _hitboxesEnabled;
@@ -31,6 +37,9 @@ class AwtoInspectController extends ChangeNotifier {
   Offset? get currentPointerPosition => _currentPointerPosition;
   AwtoInspectableObjectState? get hoveredObject => _hoveredObject;
   AwtoInspectableObjectState? get selectedObject => _selectedObject;
+
+  bool get recordingEnabled => _recordingEnabled;
+  AwtoCommandRecorder get recorder => _recorder;
 
   void toggleEnabled() {
     _enabled = !_enabled;
@@ -113,6 +122,37 @@ class AwtoInspectController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void toggleRecording() {
+    _recordingEnabled = !_recordingEnabled;
+    notifyListeners();
+  }
+
+  void startRecording() {
+    _recordingEnabled = true;
+    _recorder.clear();
+    notifyListeners();
+  }
+
+  void stopRecording() {
+    _recordingEnabled = false;
+    notifyListeners();
+  }
+
+  void recordCommand(String widgetId, AwtoCommandMetadata command) {
+    final record = AwtoCommandRecord(
+      widgetId: widgetId,
+      command: command,
+      timestamp: DateTime.now(),
+    );
+    _recorder.record(record);
+    notifyListeners();
+  }
+
+  void clearRecording() {
+    _recorder.clear();
+    notifyListeners();
+  }
+
   void reset() {
     _enabled = kDebugMode;
     _gridEnabled = true;
@@ -126,6 +166,8 @@ class AwtoInspectController extends ChangeNotifier {
     _currentPointerPosition = null;
     _hoveredObject = null;
     _selectedObject = null;
+    _recordingEnabled = false;
+    _recorder.clear();
     notifyListeners();
   }
 }
