@@ -15,6 +15,7 @@ class AwtoInspectApp extends StatefulWidget {
   final AwtoAiLogSink? aiLogSink;
   final Function(String)? onSourceOpen;
   final Function(AwtoCommandMetadata)? onCommandReplay;
+  final String? screenName;
 
   const AwtoInspectApp({
     Key? key,
@@ -23,6 +24,7 @@ class AwtoInspectApp extends StatefulWidget {
     this.aiLogSink,
     this.onSourceOpen,
     this.onCommandReplay,
+    this.screenName,
   }) : super(key: key);
 
   @override
@@ -31,6 +33,7 @@ class AwtoInspectApp extends StatefulWidget {
 
 class _AwtoInspectAppState extends State<AwtoInspectApp> {
   late AwtoInspectController _controller;
+  final _childRepaintKey = GlobalKey();
 
   @override
   void initState() {
@@ -68,6 +71,8 @@ class _AwtoInspectAppState extends State<AwtoInspectApp> {
             onSourceOpen: widget.onSourceOpen,
             controller: _controller,
             onCommandReplay: widget.onCommandReplay,
+            repaintKey: _childRepaintKey,
+            screenName: widget.screenName,
           );
         }
       });
@@ -87,6 +92,8 @@ class _AwtoInspectAppState extends State<AwtoInspectApp> {
             onSourceOpen: widget.onSourceOpen,
             controller: _controller,
             onCommandReplay: widget.onCommandReplay,
+            repaintKey: _childRepaintKey,
+            screenName: widget.screenName,
           );
         }
       });
@@ -107,7 +114,10 @@ class _AwtoInspectAppState extends State<AwtoInspectApp> {
         onLongPressStart: _handleLongPress,
         child: Stack(
           children: [
-            widget.child,
+            RepaintBoundary(
+              key: _childRepaintKey,
+              child: widget.child,
+            ),
             if (_controller.enabled) ...[
               // Grid overlay
               if (_controller.gridEnabled)

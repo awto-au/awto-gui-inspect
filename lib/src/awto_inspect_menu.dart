@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'awto_inspect_metadata.dart';
 import 'awto_clipboard_export.dart';
+import 'awto_screenshot_export.dart';
 import 'awto_ai_log_sink.dart';
 import 'awto_command_metadata.dart';
 import 'awto_inspect_controller.dart';
@@ -14,6 +15,8 @@ class AwtoInspectMenu {
     required Function(String)? onSourceOpen,
     required AwtoInspectController controller,
     required Function(AwtoCommandMetadata)? onCommandReplay,
+    required GlobalKey repaintKey,
+    String? screenName,
   }) {
     final menuItems = <PopupMenuEntry<String>>[
       PopupMenuItem<String>(
@@ -144,6 +147,33 @@ class AwtoInspectMenu {
             },
           ),
       ],
+      const PopupMenuDivider(),
+      PopupMenuItem<String>(
+        value: 'export_screenshot',
+        child: const Text('Export screenshot + metadata...'),
+        onTap: () async {
+          WidgetsBinding.instance.addPostFrameCallback((_) async {
+            try {
+              final result = await AwtoScreenshotExport.exportAll(
+                repaintKey: repaintKey,
+                controller: controller,
+                screenName: screenName,
+              );
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Exported to: ${result.directory}')),
+                );
+              }
+            } catch (e) {
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Export failed: $e')),
+                );
+              }
+            }
+          });
+        },
+      ),
       if (aiLogSink != null) ...[
         const PopupMenuDivider(),
         PopupMenuItem<String>(

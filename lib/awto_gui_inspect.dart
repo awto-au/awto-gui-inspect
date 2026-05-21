@@ -12,3 +12,4 @@ export 'src/awto_inspect_registry.dart';
 export 'src/awto_inspect_metadata.dart';
 export 'src/awto_inspect_controller.dart';
 export 'src/awto_clipboard_export.dart';
+export 'src/awto_screenshot_export.dart';
