@@ -69,7 +69,7 @@ sudo pacman -S gtk3 libappindicator-gtk3
 
 ```bash
 # Clone the repository
-git clone https://github.com/awtoau/awto-gui-inspect.git
+git clone https://github.com/awto-au/awto-gui-inspect.git
 cd awto-gui-inspect/example
 
 # Build for Linux
@@ -173,7 +173,7 @@ flutter build linux --release     # Production build
 For issues:
 1. Check [README.md](README.md)
 2. Review [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md)
-3. Open issue at: https://github.com/awtoau/awto-gui-inspect/issues
+3. Open issue at: https://github.com/awto-au/awto-gui-inspect/issues
 
 ## Version
 
